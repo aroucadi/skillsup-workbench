@@ -1,0 +1,16 @@
+{
+  "name": "skillsup-workbench",
+  "version": "1.0.0",
+  "description": "SkillsUp Workbench - Enterprise AI Transformation & Governance Flight Deck",
+  "private": true,
+  "scripts": {
+    "dev": "npm --prefix app run dev",
+    "build": "npm --prefix app run build",
+    "test": "npm --prefix app test",
+    "lint": "npm --prefix app run lint",
+    "start": "npm --prefix app run dev",
+    "docker:up": "docker compose up --build",
+    "verify": "python3 scripts/verify_pivot_milestones.py",
+    "audit:crypto": "python3 scripts/audit_compliance_hash.py"
+  }
+}

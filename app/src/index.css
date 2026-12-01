@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-sans: 'Work Sans', system-ui, -apple-system, sans-serif;
+    --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+
+    --surface-canvas: #f8f9ff;
+    --surface-card: #ffffff;
+    --surface-low: #f0f4ff;
+    --surface-high: #e5eeff;
+    --surface-dark: #0b1c30;
+
+    --primary-blue: #1d4ed8;
+    --primary-navy: #00236f;
+    --accent-orange: #fd651e;
+    --accent-emerald: #006948;
+    --border-subtle: #e2e8f0;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    color: #0b1c30;
+    background-color: #f8f9ff;
+    overscroll-behavior: none;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-sans-body {
+  font-family: var(--font-sans);
+}
+
+.font-mono-code {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle Cartesian Coordinate Grid */
+.cartesian-canvas-grid {
+  background-image: radial-gradient(#94a3b8 0.75px, transparent 0.75px);
+  background-size: 24px 24px;
+}
+
+/* Subtle Blueprint Drafting Grid */
+.blueprint-grid {
+  background-image: linear-gradient(to right, rgba(0, 35, 111, 0.05) 1px, transparent 1px),
+                    linear-gradient(to bottom, rgba(0, 35, 111, 0.05) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #f0f4ff;
+}
+::-webkit-scrollbar-thumb {
+  background: #c5c5d3;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
