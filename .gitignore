@@ -38,3 +38,7 @@ Thumbs.db
 coverage/
 .vitest/
 .oxlint-cache
+
+# SkillEvaluator Reports
+skills/*-reports/
+
