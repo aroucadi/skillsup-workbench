@@ -21,12 +21,12 @@ def print_banner():
     print("  Execution Mode: Sovereign In-Memory (Zero API Keys Required Out-of-the-Box)")
     print("=" * 70)
     print("  [1] Launch Local Web Flight Deck      (http://localhost:5173)")
-  # print("  [2] Run Deterministic Milestone Audit (scripts/verify_pivot_milestones.py)")
     print("  [2] Run Deterministic Milestone Audit (scripts/verify_pivot_milestones.py)")
     print("  [3] Audit Cryptographic Audit Ledger  (scripts/audit_compliance_hash.py)")
-    print("  [4] Run Regression Test Suite         (npm test - 12 tests)")
-    print("  [5] Open Live Hosted Cloud Demo       (Google Cloud Run)")
-    print("  [6] View First-Time Setup FAQ         (docs/first-time-setup.md)")
+    print("  [4] Run DORA Art. 28 Resilience Audit (scripts/verify_dora_resilience.py)")
+    print("  [5] Run Regression Test Suite         (npm test)")
+    print("  [6] Open Live Hosted Cloud Demo       (Google Cloud Run)")
+    print("  [7] View First-Time Setup FAQ         (docs/first-time-setup.md)")
     print("  [0] Exit")
     print("=" * 70)
 
@@ -64,6 +64,11 @@ def run_crypto_audit():
     script_path = os.path.join(REPO_DIR, "scripts", "audit_compliance_hash.py")
     subprocess.run([sys.executable, script_path])
 
+def run_dora_audit():
+    print("\n[DORA] Verifying DORA Art. 28 Autonomous Resilience Harness...")
+    script_path = os.path.join(REPO_DIR, "scripts", "verify_dora_resilience.py")
+    subprocess.run([sys.executable, script_path])
+
 def run_tests():
     print("\n[TESTS] Executing Vitest test suite...")
     npm_cmd = "npm.cmd" if os.name == "nt" else "npm"
@@ -88,7 +93,7 @@ def main():
     while True:
         print_banner()
         try:
-            choice = input("\nEnter your choice [0-6]: ").strip()
+            choice = input("\nEnter your choice [0-7]: ").strip()
         except (KeyboardInterrupt, EOFError):
             print("\nExiting. Goodbye!")
             break
@@ -100,16 +105,18 @@ def main():
         elif choice == "3":
             run_crypto_audit()
         elif choice == "4":
-            run_tests()
+            run_dora_audit()
         elif choice == "5":
-            open_cloud_demo()
+            run_tests()
         elif choice == "6":
+            open_cloud_demo()
+        elif choice == "7":
             view_first_time_faq()
         elif choice == "0":
             print("\nThank you for using SkillsUp Workbench. Happy building!")
             break
         else:
-            print("\n[!] Invalid option. Please enter a number between 0 and 6.")
+            print("\n[!] Invalid option. Please enter a number between 0 and 7.")
 
 if __name__ == "__main__":
     main()

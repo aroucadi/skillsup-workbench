@@ -5,6 +5,7 @@ import {
   ShieldAlert
 } from 'lucide-react';
 import { trackEvent } from '../utils/telemetry';
+import { DoraResilienceHarness, type ChaosFaultType } from '../utils/doraResilienceHarness';
 
 interface CodeEvalsDagBayProps {
   onLogChaos?: (type: string, desc: string) => void;
@@ -15,6 +16,7 @@ export const CodeEvalsDagBay: React.FC<CodeEvalsDagBayProps> = ({ onLogChaos }) 
   const [activeModel, setActiveModel] = useState<'claude' | 'gemini' | 'local'>('claude');
   const [chaosLog, setChaosLog] = useState<string | null>(null);
   const [isCycleActive, setIsCycleActive] = useState<boolean>(true);
+  const [harness] = useState(() => new DoraResilienceHarness());
 
   useEffect(() => {
     trackEvent('onboarding_step_completed', {
@@ -23,14 +25,13 @@ export const CodeEvalsDagBay: React.FC<CodeEvalsDagBayProps> = ({ onLogChaos }) 
     });
   }, [activeModel]);
 
-  const handleTriggerChaos = (type: string, desc: string) => {
-    const time = new Date().toISOString().substring(11, 19);
-    // Dynamic DORA Art. 28 failover: automatically reroute from primary to fallback model
-    const fallbackTarget = activeModel === 'claude' ? 'gemini' : activeModel === 'gemini' ? 'local' : 'claude';
-    setActiveModel(fallbackTarget);
-    setChaosLog(`[${time} UTC] DORA ART. 28 FAILOVER ENGAGED: ${type} - ${desc}. Traffic automatically rerouted: ${activeModel.toUpperCase()} ➔ ${fallbackTarget.toUpperCase()}.`);
+  const handleTriggerChaos = async (type: string, desc: string) => {
+    // Dynamic DORA Art. 28 failover: harness cascade rerouting with cryptographic hash
+    const event = await harness.injectChaos(type as ChaosFaultType, desc);
+    setActiveModel(event.targetTier);
+    setChaosLog(`[${event.timestamp.substring(11, 19)} UTC] DORA ART. 28 FAILOVER (${event.auditHash}): ${type} - ${desc}. Traffic rerouted: ${event.sourceTier.toUpperCase()} ➔ ${event.targetTier.toUpperCase()} (${event.latencyMs}ms latency).`);
     if (onLogChaos) {
-      onLogChaos(type, `${desc} -> Rerouted to ${fallbackTarget}`);
+      onLogChaos(type, `${desc} -> Rerouted to ${event.targetTier} [${event.auditHash}]`);
     }
     setTimeout(() => {
       setChaosLog(null);
