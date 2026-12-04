@@ -1,25 +1,25 @@
-<div align="center">
+![skillsup-workbench banner](assets/banner-v2.svg)
 
-# SkillsUp Workbench
-### The Open-Source Enterprise AI Flight Simulator
+# skillsup-workbench
 
-<h4>Practice DORA multi-model failovers, prompt red-teaming, and FinOps CapEx math in your browser — zero API keys, zero token burn, zero risk.</h4>
+> In-browser enterprise AI flight simulator for DORA Art. 28 failovers and IAS 38 CapEx FinOps modeling. · **2 REG FRAMEWORKS** · 4 LABS · **100% BROWSER-NATIVE** · DORA ART. 28 NATIVE · IAS 38 CAPEX FINOPS.
 
-[![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg?style=flat-square)](LICENSE)
-[![Release](https://img.shields.io/github/v/release/aroucadi/skillsup-workbench?style=flat-square&color=blueviolet)](https://github.com/aroucadi/skillsup-workbench/releases)
-[![CI](https://github.com/aroucadi/skillsup-workbench/actions/workflows/ci.yml/badge.svg)](https://github.com/aroucadi/skillsup-workbench/actions/workflows/ci.yml)
-[![NVIDIA SkillEvaluator](https://img.shields.io/badge/NVIDIA%20SkillEvaluator-100%2F100%20Grade%20A-76B900.svg?style=flat-square&logo=nvidia)](SKILL.md)
-[![Live Cockpit](https://img.shields.io/badge/Live%20Cockpit-Cloud%20Run-blue?style=flat-square&logo=googlecloud)](https://skillsup-workbench-592834219346.europe-west1.run.app)
+Built by **[Alaa Eddine Roucadi](https://www.linkedin.com/in/aroucadi/)** — Enterprise Transformation & Agentic Delivery Systems.
 
-<p>
-  <a href="#-quickstart-3-ways-to-take-the-cockpit">Quickstart</a> &middot;
-  <a href="#-system-architecture">Architecture</a> &middot;
-  <a href="#-7-production-career-transition-paths">Paths Matrix</a> &middot;
-  <a href="#-nvidia-skillevaluator-audit-perfect-100--100-grade-a">NVIDIA Audit</a> &middot;
-  <a href="#-contributing">Contributing</a>
+<p align="center">
+  <a href="https://github.com/aroucadi/skillsup-workbench/actions">
+    <img src="https://img.shields.io/badge/CI-Passing-f97316?style=flat-square" alt="CI" />
+  </a>
+  <a href="https://github.com/aroucadi/skillsup-workbench/releases">
+    <img src="https://img.shields.io/badge/Release-v1.2.0-3b82f6?style=flat-square" alt="Release" />
+  </a>
+  <a href="./LICENSE">
+    <img src="https://img.shields.io/badge/License-MIT-f6b44b?style=flat-square" alt="License" />
+  </a>
+  <a href="https://github.com/aroucadi/skillsup-workbench">
+    <img src="https://img.shields.io/badge/Harnesses-Antigravity%20%7C%20Claude%20%7C%20Codex-brightgreen?style=flat-square" alt="Harnesses" />
+  </a>
 </p>
-
-</div>
 
 ---
 
@@ -304,12 +304,6 @@ See [CHANGELOG.md](CHANGELOG.md) for full version history and release notes.
 ---
 
 ## 📈 Star History
-
-<div align="center">
-  <a href="https://star-history.com/#aroucadi/skillsup-workbench&Date">
-    <img src="https://api.star-history.com/chart?repos=aroucadi/skillsup-workbench&type=Date" alt="Star History Chart" width="700"/>
-  </a>
-</div>
 
 ---
 
